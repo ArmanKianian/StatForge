@@ -1,47 +1,45 @@
 extends Node
 
-@onready var stats = $".."
+@onready var player_stats = $PlayerStats
+@onready var enemy_stats = $EnemyStats
 
 
 func _ready() -> void:
-	stats.stat_changed.connect(_on_stat_changed)
+	print("\n========== INDEPENDENCE TEST ==========")
 
-	print("\n========== GAMEPLAY TEST ==========")
+	print("Player health: ", player_stats.get_stat_value(&"health"))
+	print("Enemy health: ", enemy_stats.get_stat_value(&"health"))
 
-	# Initial stats
-	print("\nPlayer spawned!")
-	print("Health: ", stats.get_stat_value(&"health"))
-	print("Mana: ", stats.get_stat_value(&"mana"))
-	print("Strength: ", stats.get_stat_value(&"strength"))
+	# Damage the player.
+	player_stats.modify_stat(&"health", -30.0)
 
-	# Take damage
-	print("\nPlayer takes 30 damage!")
-	stats.modify_stat(&"health", -30.0)
+	print("\nAfter damaging player:")
+	print("Player health: ", player_stats.get_stat_value(&"health"))
+	print("Enemy health: ", enemy_stats.get_stat_value(&"health"))
 
-	await get_tree().create_timer(1.0).timeout
+	assert(
+		is_equal_approx(player_stats.get_stat_value(&"health"), 70.0),
+		"Player health should be 70!"
+	)
+	assert(
+		is_equal_approx(enemy_stats.get_stat_value(&"health"), 200.0),
+		"Enemy health should still be 200!"
+	)
 
-	# Heal
-	print("\nPlayer drinks a health potion!")
-	stats.modify_stat(&"health", 20.0)
+	# Now damage the enemy.
+	enemy_stats.modify_stat(&"health", -50.0)
 
-	await get_tree().create_timer(1.0).timeout
+	print("\nAfter damaging enemy:")
+	print("Player health: ", player_stats.get_stat_value(&"health"))
+	print("Enemy health: ", enemy_stats.get_stat_value(&"health"))
 
-	# Spend mana
-	print("\nPlayer casts a spell!")
-	stats.modify_stat(&"mana", -15.0)
+	assert(
+		is_equal_approx(player_stats.get_stat_value(&"health"), 70.0),
+		"Player health should still be 70!"
+	)
+	assert(
+		is_equal_approx(enemy_stats.get_stat_value(&"health"), 150.0),
+		"Enemy health should be 150!"
+	)
 
-	await get_tree().create_timer(1.0).timeout
-
-	# Increase strength
-	print("\nPlayer equips a weapon!")
-	stats.modify_stat(&"strength", 5.0)
-
-	# Final stats
-	print("\n========== FINAL STATS ==========")
-	print("Health: ", stats.get_stat_value(&"health"))
-	print("Mana: ", stats.get_stat_value(&"mana"))
-	print("Strength: ", stats.get_stat_value(&"strength"))
-
-
-func _on_stat_changed(stat_id: StringName, old_value: float, new_value: float) -> void:
-	print("[STAT CHANGED] ", stat_id, ": ", old_value, " -> ", new_value)
+	print("\nSUCCESS: StatForge instances are independent!")

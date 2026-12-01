@@ -27,7 +27,10 @@ func initialize() -> void:
 			continue
 
 		if _definitions.has(definition.stat_id):
-			push_warning("StatForge: Duplicate stat ID: " + str(definition.stat_id))
+			push_warning(
+				"StatForge (%s): Duplicate stat ID: %s"
+				% [get_path(), definition.stat_id]
+			)
 			continue
 
 		_definitions[definition.stat_id] = definition
