@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c1im2cqbullg3"]
+
+[ext_resource type="Script" uid="uid://dg7p0q835ngul" path="res://demo.gd" id="1_64soo"]
+[ext_resource type="Script" uid="uid://bdorpyvl22l2p" path="res://addons/stat_forge/scripts/stat_forge.gd" id="1_l4713"]
+[ext_resource type="Script" uid="uid://d1ai6cge5sqob" path="res://addons/stat_forge/scripts/stat_definition.gd" id="2_64soo"]
+
+[sub_resource type="Resource" id="Resource_umdxf"]
+script = ExtResource("2_64soo")
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[node name="StatForge" type="Node" unique_id=1064666531]
+script = ExtResource("1_l4713")
+stat_definitions = Array[ExtResource("2_64soo")]([SubResource("Resource_umdxf")])
+
+[node name="Node" type="Node" parent="." unique_id=1606794346]
+script = ExtResource("1_64soo")
+
+[node name="StatForge" type="Node" parent="." unique_id=1354674318]
+script = ExtResource("1_l4713")
+metadata/_custom_type_script = "uid://bdorpyvl22l2p"
