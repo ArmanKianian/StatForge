@@ -4,36 +4,44 @@ extends Node
 
 
 func _ready() -> void:
-	print("\n========== STATFORGE DEMO ==========")
+	stats.stat_changed.connect(_on_stat_changed)
 
-	print("\n--- INITIAL VALUES ---")
-	print("Registered stats: ", stats.get_stat_ids())
+	print("\n========== GAMEPLAY TEST ==========")
+
+	# Initial stats
+	print("\nPlayer spawned!")
 	print("Health: ", stats.get_stat_value(&"health"))
 	print("Mana: ", stats.get_stat_value(&"mana"))
 	print("Strength: ", stats.get_stat_value(&"strength"))
 
-	print("\n--- MODIFY VALUES ---")
-	stats.modify_stat(&"health", -25.0)
-	stats.modify_stat("mana", -5.0)
-	stats.modify_stat(&"strength", 1.0)
+	# Take damage
+	print("\nPlayer takes 30 damage!")
+	stats.modify_stat(&"health", -30.0)
 
+	await get_tree().create_timer(1.0).timeout
+
+	# Heal
+	print("\nPlayer drinks a health potion!")
+	stats.modify_stat(&"health", 20.0)
+
+	await get_tree().create_timer(1.0).timeout
+
+	# Spend mana
+	print("\nPlayer casts a spell!")
+	stats.modify_stat(&"mana", -15.0)
+
+	await get_tree().create_timer(1.0).timeout
+
+	# Increase strength
+	print("\nPlayer equips a weapon!")
+	stats.modify_stat(&"strength", 5.0)
+
+	# Final stats
+	print("\n========== FINAL STATS ==========")
 	print("Health: ", stats.get_stat_value(&"health"))
 	print("Mana: ", stats.get_stat_value(&"mana"))
 	print("Strength: ", stats.get_stat_value(&"strength"))
 
-	print("\n--- TEST MAXIMUM CLAMPING ---")
-	stats.set_stat_value(&"health", 9999.0)
-	print("Health after setting 9999: ", stats.get_stat_value(&"health"))
 
-	print("\n--- TEST MINIMUM CLAMPING ---")
-	stats.set_stat_value(&"mana", -9999.0)
-	print("Mana after setting -9999: ", stats.get_stat_value(&"mana"))
-
-	print("\n--- RESET ---")
-	stats.reset_all_stats()
-
-	print("Health: ", stats.get_stat_value(&"health"))
-	print("Mana: ", stats.get_stat_value(&"mana"))
-	print("Strength: ", stats.get_stat_value(&"strength"))
-
-	print("\n========== DEMO COMPLETE ==========")
+func _on_stat_changed(stat_id: StringName, old_value: float, new_value: float) -> void:
+	print("[STAT CHANGED] ", stat_id, ": ", old_value, " -> ", new_value)
