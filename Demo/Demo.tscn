@@ -7,9 +7,63 @@
 [ext_resource type="Resource" uid="uid://dn3n04ammqhvv" path="res://Demo/Stats/Mana.tres" id="4_c6vpn"]
 [ext_resource type="Resource" uid="uid://dlgbrtau2itut" path="res://Demo/Stats/Strength.tres" id="5_x13vn"]
 
+[sub_resource type="Resource" id="Resource_emas2"]
+script = ExtResource("2_5w1ac")
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_bcwgb"]
+script = ExtResource("2_5w1ac")
+stat_id = &"1"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_c6vpn"]
+script = ExtResource("2_5w1ac")
+stat_id = &"2"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_x13vn"]
+script = ExtResource("2_5w1ac")
+stat_id = &"3"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_17i8a"]
+script = ExtResource("2_5w1ac")
+stat_id = &"4"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_iic6e"]
+script = ExtResource("2_5w1ac")
+stat_id = &"5"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_bs2pe"]
+script = ExtResource("2_5w1ac")
+stat_id = &"6"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_14nwk"]
+script = ExtResource("2_5w1ac")
+stat_id = &"7"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_rtt4p"]
+script = ExtResource("2_5w1ac")
+stat_id = &"8"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_7we7b"]
+script = ExtResource("2_5w1ac")
+stat_id = &"9"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
+[sub_resource type="Resource" id="Resource_cfjre"]
+script = ExtResource("2_5w1ac")
+stat_id = &"10"
+metadata/_custom_type_script = "uid://d1ai6cge5sqob"
+
 [node name="StatForge" type="Node" unique_id=1064666531]
 script = ExtResource("1_dosfn")
-stat_definitions = Array[ExtResource("2_5w1ac")]([ExtResource("3_emas2"), ExtResource("4_c6vpn"), ExtResource("5_x13vn")])
+stat_definitions = Array[ExtResource("2_5w1ac")]([ExtResource("3_emas2"), ExtResource("4_c6vpn"), ExtResource("5_x13vn"), SubResource("Resource_emas2"), SubResource("Resource_bcwgb"), SubResource("Resource_c6vpn"), SubResource("Resource_x13vn"), SubResource("Resource_17i8a"), SubResource("Resource_iic6e"), SubResource("Resource_bs2pe"), SubResource("Resource_14nwk"), SubResource("Resource_rtt4p"), SubResource("Resource_7we7b"), SubResource("Resource_cfjre")])
 
 [node name="Node" type="Node" parent="." unique_id=1606794346]
 script = ExtResource("3_owpvx")
