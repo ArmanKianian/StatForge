@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c1im2cqbullg3"]
+
+[ext_resource type="Script" uid="uid://bdorpyvl22l2p" path="res://addons/stat_forge/scripts/stat_forge.gd" id="1_dosfn"]
+[ext_resource type="Script" uid="uid://d1ai6cge5sqob" path="res://addons/stat_forge/scripts/stat_definition.gd" id="2_5w1ac"]
+[ext_resource type="Resource" uid="uid://b8dbxvw61gd12" path="res://Demo/Stats/Health.tres" id="3_emas2"]
+[ext_resource type="Script" uid="uid://dg7p0q835ngul" path="res://Demo/demo.gd" id="3_owpvx"]
+[ext_resource type="Resource" uid="uid://dn3n04ammqhvv" path="res://Demo/Stats/Mana.tres" id="4_c6vpn"]
+[ext_resource type="Resource" uid="uid://dlgbrtau2itut" path="res://Demo/Stats/Strength.tres" id="5_x13vn"]
+
+[node name="StatForge" type="Node" unique_id=1064666531]
+script = ExtResource("1_dosfn")
+stat_definitions = Array[ExtResource("2_5w1ac")]([ExtResource("3_emas2"), ExtResource("4_c6vpn"), ExtResource("5_x13vn")])
+
+[node name="Node" type="Node" parent="." unique_id=1606794346]
+script = ExtResource("3_owpvx")
+
+[node name="StatForge" type="Node" parent="." unique_id=1354674318]
+script = ExtResource("1_dosfn")
+metadata/_custom_type_script = "uid://bdorpyvl22l2p"
