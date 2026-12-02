@@ -7,5 +7,4 @@ script = ExtResource("1_28psh")
 stat_id = &"mana"
 display_name = "Mana"
 initial_value = 50.0
-max_value = 50.0
 metadata/_custom_type_script = "uid://d1ai6cge5sqob"

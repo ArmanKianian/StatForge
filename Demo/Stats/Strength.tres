@@ -7,5 +7,5 @@ script = ExtResource("1_8jggs")
 stat_id = &"strength"
 display_name = "Strength"
 initial_value = 10.0
-max_value = 999.0
+max_value = 50.0
 metadata/_custom_type_script = "uid://d1ai6cge5sqob"

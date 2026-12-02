@@ -70,6 +70,11 @@ metadata/_custom_type_script = "uid://d1ai6cge5sqob"
 [node name="Demo" type="Node" unique_id=1943910197]
 script = ExtResource("3_owpvx")
 
+[node name="StatForge" type="Node" parent="." unique_id=337086690]
+script = ExtResource("1_dosfn")
+stat_definitions = Array[ExtResource("2_5w1ac")]([ExtResource("3_emas2"), ExtResource("4_c6vpn"), ExtResource("5_x13vn")])
+metadata/_custom_type_script = "uid://bdorpyvl22l2p"
+
 [node name="PlayerStats" type="Node" parent="." unique_id=1083906844]
 script = ExtResource("1_dosfn")
 stat_definitions = Array[ExtResource("2_5w1ac")]([ExtResource("3_emas2"), ExtResource("4_c6vpn"), ExtResource("5_x13vn"), SubResource("Resource_emas2"), SubResource("Resource_bcwgb"), SubResource("Resource_c6vpn"), SubResource("Resource_x13vn"), SubResource("Resource_17i8a"), SubResource("Resource_iic6e"), SubResource("Resource_bs2pe"), SubResource("Resource_14nwk"), SubResource("Resource_rtt4p"), SubResource("Resource_7we7b"), SubResource("Resource_cfjre")])

@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_gx3t1")
+max_value = 150.0
 metadata/_custom_type_script = "uid://d1ai6cge5sqob"
